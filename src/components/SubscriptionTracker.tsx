@@ -109,7 +109,7 @@ export function SubscriptionTracker({
             setShowAddForm((prev) => !prev);
             setError(null);
           }}
-          className="inline-flex items-center gap-1 rounded-xl border border-indigo-200 bg-indigo-50 px-3 py-1.5 text-xs font-semibold text-indigo-700 transition hover:bg-indigo-100 dark:border-indigo-800/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60 print:hidden"
+          className="accent-btn-soft inline-flex items-center gap-1 rounded-xl border px-3 py-1.5 text-xs font-semibold print:hidden"
         >
           {showAddForm ? (
             <>
@@ -198,7 +198,7 @@ export function SubscriptionTracker({
           <button
             type="submit"
             disabled={submitting}
-            className="w-full rounded-xl bg-indigo-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:opacity-60"
+            className="accent-btn-primary w-full rounded-xl px-3.5 py-2 text-xs font-semibold shadow-sm disabled:opacity-60"
           >
             {submitting ? "Menambahkan..." : "Simpan Langganan"}
           </button>

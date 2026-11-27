@@ -17,6 +17,13 @@ const THEME_INIT_SCRIPT = `
     } else {
       document.documentElement.classList.remove('dark');
     }
+    var savedAccent = localStorage.getItem('accentPalette');
+    var validAccents = ['indigo', 'emerald', 'ocean', 'sunset', 'amethyst'];
+    if (savedAccent && validAccents.indexOf(savedAccent) !== -1) {
+      document.documentElement.setAttribute('data-accent', savedAccent);
+    } else {
+      document.documentElement.setAttribute('data-accent', 'indigo');
+    }
   } catch (e) {}
 })();
 `;
@@ -27,7 +34,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" data-accent="indigo" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

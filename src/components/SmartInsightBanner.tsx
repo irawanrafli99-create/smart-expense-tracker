@@ -45,15 +45,21 @@ export function SmartInsightBanner({ summary }: SmartInsightBannerProps) {
   return (
     <section
       aria-label="Smart Insight Keuangan"
-      className="rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50/90 via-white to-sky-50/90 px-4 py-3.5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900 dark:from-slate-900 dark:via-slate-900 dark:to-slate-900 sm:px-5"
+      className="rounded-2xl border border-slate-200/80 bg-white px-4 py-3.5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900 sm:px-5"
     >
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3 sm:items-center">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm dark:bg-indigo-500">
+          <div
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm transition-colors"
+            style={{ backgroundColor: "var(--accent-primary)" }}
+          >
             <Lightbulb className="h-4.5 w-4.5" />
           </div>
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm">
-            <span className="inline-flex items-center gap-1 font-bold text-indigo-700 dark:text-indigo-300">
+            <span
+              className="inline-flex items-center gap-1 font-bold"
+              style={{ color: "var(--accent-soft-text)" }}
+            >
               <TrendingUp className="h-3.5 w-3.5" />
               Smart Insight:
             </span>

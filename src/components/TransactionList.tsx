@@ -163,9 +163,17 @@ export function TransactionList({
             onClick={() => onSelectCategory("ALL")}
             className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
               selectedCategory === "ALL"
-                ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
+                ? "text-white shadow-sm"
                 : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
             }`}
+            style={
+              selectedCategory === "ALL"
+                ? {
+                    backgroundColor: "var(--accent-primary)",
+                    borderColor: "var(--accent-primary)",
+                  }
+                : undefined
+            }
           >
             Semua
           </button>
@@ -178,9 +186,17 @@ export function TransactionList({
                 onClick={() => onSelectCategory(cat)}
                 className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? "border-indigo-600 bg-indigo-600 text-white shadow-sm"
+                    ? "text-white shadow-sm"
                     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
                 }`}
+                style={
+                  active
+                    ? {
+                        backgroundColor: "var(--accent-primary)",
+                        borderColor: "var(--accent-primary)",
+                      }
+                    : undefined
+                }
               >
                 {cat}
               </button>

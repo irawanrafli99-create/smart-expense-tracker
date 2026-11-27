@@ -8,6 +8,7 @@ import { CategoryChart } from "./CategoryChart";
 import { TransactionForm } from "./TransactionForm";
 import { TransactionList } from "./TransactionList";
 import { SubscriptionTracker } from "./SubscriptionTracker";
+import { SavingsSimulator } from "./SavingsSimulator";
 import { BudgetModal } from "./BudgetModal";
 import { ConfirmResetModal } from "./ConfirmResetModal";
 import {
@@ -247,6 +248,8 @@ export function DashboardClient({
             <CategoryChart
               breakdown={summary.categoryBreakdown}
               totalExpense={summary.totalExpenseThisMonth}
+              selectedCategory={selectedCategory}
+              onSelectCategory={handleSelectCategory}
             />
             <TransactionList
               transactions={transactions}
@@ -270,6 +273,7 @@ export function DashboardClient({
               onTogglePaid={handleToggleSubscription}
               onDelete={handleDeleteSubscription}
             />
+            <SavingsSimulator />
           </div>
         </div>
       </main>
