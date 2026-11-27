@@ -4,6 +4,7 @@ export const CATEGORIES = [
   "Belanja",
   "Hiburan",
   "Tagihan",
+  "Tabungan",
   "Lainnya",
 ] as const;
 
@@ -59,6 +60,13 @@ export const CATEGORY_COLORS: Record<
     badgeBg: "bg-red-50 border-red-200 dark:bg-red-950/50 dark:border-red-800/70",
     badgeText: "text-red-700 dark:text-red-300",
     dot: "bg-red-500",
+  },
+  Tabungan: {
+    hex: "#10b981",
+    badgeBg:
+      "bg-emerald-50 border-emerald-200 dark:bg-emerald-950/50 dark:border-emerald-800/70",
+    badgeText: "text-emerald-700 dark:text-emerald-300",
+    dot: "bg-emerald-500",
   },
   Lainnya: {
     hex: "#14b8a6",

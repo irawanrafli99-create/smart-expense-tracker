@@ -102,8 +102,8 @@ export function SummaryCards({ summary, onOpenBudgetModal }: SummaryCardsProps) 
       <SpotlightCard>
         <div className="relative z-10 flex items-start justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Total Pengeluaran Bulan Ini
+            <p className="text-sm font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 sm:text-[15px]">
+              TOTAL PENGELUARAN BULAN INI
             </p>
             <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
               <AnimatedRupiah value={summary.totalExpenseThisMonth} />
@@ -129,8 +129,8 @@ export function SummaryCards({ summary, onOpenBudgetModal }: SummaryCardsProps) 
       <SpotlightCard>
         <div className="relative z-10 flex items-start justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-              Total Tagihan Langganan Bulanan
+            <p className="text-sm font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 sm:text-[15px]">
+              TOTAL TAGIHAN LANGGANAN BULANAN
             </p>
             <p className="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-3xl">
               <AnimatedRupiah value={summary.totalSubscriptionMonthly} />
@@ -199,8 +199,8 @@ export function SummaryCards({ summary, onOpenBudgetModal }: SummaryCardsProps) 
         <div className="relative z-10 flex items-start justify-between">
           <div>
             <div className="flex items-center gap-2">
-              <p className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Sisa Anggaran (Budget)
+              <p className="text-sm font-extrabold uppercase tracking-wide text-slate-800 dark:text-slate-100 sm:text-[15px]">
+                SISA ANGGARAN (BUDGET)
               </p>
               <button
                 type="button"
