@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Transaction {
+  id        String   @id @default(cuid())
+  name      String
+  amount    Int
+  type      String   // "EXPENSE" | "INCOME"
+  category  String   // "Makan" | "Transportasi" | "Belanja" | "Hiburan" | "Tagihan" | "Lainnya"
+  date      DateTime
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date])
+  @@index([category])
+}
+
+model Subscription {
+  id            String   @id @default(cuid())
+  name          String
+  amount        Int
+  dueDay        Int
+  isPaid        Boolean  @default(false)
+  lastPaidMonth String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model BudgetConfig {
+  id            String   @id @default("default")
+  monthlyBudget Int      @default(5000000)
+  updatedAt     DateTime @updatedAt
+}
