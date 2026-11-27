@@ -55,18 +55,21 @@ export function BudgetModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm dark:bg-slate-950/75"
       role="dialog"
       aria-modal="true"
       aria-labelledby="budget-modal-title"
     >
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
+      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900">
         <div className="mb-4 flex items-center justify-between">
           <div>
-            <h2 id="budget-modal-title" className="text-lg font-bold text-slate-900">
+            <h2
+              id="budget-modal-title"
+              className="text-lg font-bold text-slate-900 dark:text-slate-100"
+            >
               Atur Anggaran Bulanan
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Batas pengeluaran bulanan digunakan untuk menghitung sisa anggaran.
             </p>
           </div>
@@ -74,7 +77,7 @@ export function BudgetModal({
             type="button"
             onClick={onClose}
             aria-label="Tutup modal"
-            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600"
+            className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 dark:text-slate-500 dark:hover:bg-slate-800 dark:hover:text-slate-300"
           >
             <X className="h-5 w-5" />
           </button>
@@ -84,12 +87,12 @@ export function BudgetModal({
           <div>
             <label
               htmlFor="monthly-budget-input"
-              className="mb-1.5 block text-sm font-semibold text-slate-700"
+              className="mb-1.5 block text-sm font-semibold text-slate-700 dark:text-slate-300"
             >
               Nominal Anggaran (Rp)
             </label>
             <div className="relative">
-              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-semibold text-slate-500">
+              <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-sm font-semibold text-slate-500 dark:text-slate-400">
                 Rp
               </span>
               <input
@@ -99,19 +102,22 @@ export function BudgetModal({
                 step={1}
                 value={budgetInput}
                 onChange={(e) => setBudgetInput(e.target.value)}
-                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20"
+                className="w-full rounded-xl border border-slate-300 bg-white py-2.5 pl-10 pr-4 text-sm font-semibold text-slate-900 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
                 required
               />
             </div>
             {Number.isFinite(parsedValue) && parsedValue >= 0 && (
-              <p className="mt-1.5 text-xs font-medium text-slate-500">
-                Pratinjau: <span className="text-slate-800">{formatRupiah(parsedValue)}</span>
+              <p className="mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+                Pratinjau:{" "}
+                <span className="text-slate-800 dark:text-slate-200">
+                  {formatRupiah(parsedValue)}
+                </span>
               </p>
             )}
           </div>
 
           <div>
-            <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
               Pilihan Cepat
             </span>
             <div className="grid grid-cols-2 gap-2">
@@ -120,7 +126,7 @@ export function BudgetModal({
                   key={preset}
                   type="button"
                   onClick={() => setBudgetInput(String(preset))}
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700"
+                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-indigo-700 dark:hover:bg-indigo-950/60 dark:hover:text-indigo-300"
                 >
                   {formatRupiah(preset)}
                 </button>
@@ -129,7 +135,7 @@ export function BudgetModal({
           </div>
 
           {error && (
-            <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700">
+            <p className="rounded-lg bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
               {error}
             </p>
           )}
@@ -138,7 +144,7 @@ export function BudgetModal({
             <button
               type="button"
               onClick={onClose}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
             >
               Batal
             </button>

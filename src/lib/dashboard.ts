@@ -1,14 +1,25 @@
 import { prisma } from "./prisma";
-import { CATEGORIES, CATEGORY_COLORS } from "./format";
-import type { CategoryBreakdownItem, DashboardSummary } from "./types";
+import { CATEGORIES, CATEGORY_COLORS, getMonthKey, parseMonthKey } from "./format";
+import type { CategoryBreakdownItem, DashboardSummary, MonthStatus } from "./types";
 
 /**
- * Computes the current month's dashboard summary metrics and category breakdown.
+ * Computes the target month's dashboard summary metrics, insight metadata, and category breakdown.
  */
-export async function getDashboardSummary(): Promise<DashboardSummary> {
+export async function getDashboardSummary(monthParam?: string | null): Promise<DashboardSummary> {
   const now = new Date();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0, 0);
-  const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1, 0, 0, 0, 0);
+  const currentMonthKey = getMonthKey(now);
+  const { monthKey, startOfMonth, startOfNextMonth, daysInMonth, monthLabel } =
+    parseMonthKey(monthParam);
+
+  let monthStatus: MonthStatus = "current";
+  let remainingDays = Math.max(1, daysInMonth - now.getDate() + 1);
+  if (monthKey < currentMonthKey) {
+    monthStatus = "past";
+    remainingDays = 0;
+  } else if (monthKey > currentMonthKey) {
+    monthStatus = "future";
+    remainingDays = daysInMonth;
+  }
 
   const [budgetConfig, monthTransactions, subscriptions] = await Promise.all([
     prisma.budgetConfig.upsert({
@@ -67,13 +78,12 @@ export async function getDashboardSummary(): Promise<DashboardSummary> {
     .reduce((sum, sub) => sum + sub.amount, 0);
   const paidSubscriptionCount = subscriptions.filter((sub) => sub.isPaid).length;
 
-  const monthLabel = new Intl.DateTimeFormat("id-ID", {
-    month: "long",
-    year: "numeric",
-  }).format(now);
-
   return {
+    monthKey,
     monthLabel,
+    daysInMonth,
+    remainingDays,
+    monthStatus,
     monthlyBudget: budgetConfig.monthlyBudget,
     totalExpenseThisMonth,
     totalIncomeThisMonth,

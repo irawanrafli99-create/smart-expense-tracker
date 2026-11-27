@@ -8,28 +8,31 @@ datasource db {
 }
 
 model Transaction {
-  id        String   @id @default(cuid())
-  name      String
-  amount    Int
-  type      String   // "EXPENSE" | "INCOME"
-  category  String   // "Makan" | "Transportasi" | "Belanja" | "Hiburan" | "Tagihan" | "Lainnya"
-  date      DateTime
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  @@index([date])
-  @@index([category])
-}
-
-model Subscription {
   id            String   @id @default(cuid())
   name          String
   amount        Int
-  dueDay        Int
-  isPaid        Boolean  @default(false)
-  lastPaidMonth String?
+  type          String   // "EXPENSE" | "INCOME"
+  category      String   // "Makan" | "Transportasi" | "Belanja" | "Hiburan" | "Tagihan" | "Lainnya"
+  paymentMethod String   @default("Tunai")
+  date          DateTime
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
+
+  @@index([date])
+  @@index([category])
+  @@index([paymentMethod])
+}
+
+model Subscription {
+  id                    String   @id @default(cuid())
+  name                  String
+  amount                Int
+  dueDay                Int
+  isPaid                Boolean  @default(false)
+  lastPaidMonth         String?
+  lastPaidTransactionId String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
 }
 
 model BudgetConfig {

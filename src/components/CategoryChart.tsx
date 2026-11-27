@@ -11,6 +11,36 @@ interface CategoryChartProps {
   totalExpense: number;
 }
 
+interface ChartTooltipPayloadItem {
+  name?: string;
+  value?: number;
+  payload?: CategoryBreakdownItem;
+}
+
+function CustomCategoryTooltip({
+  active,
+  payload,
+}: {
+  active?: boolean;
+  payload?: ChartTooltipPayloadItem[];
+}) {
+  if (!active || !payload || payload.length === 0) return null;
+  const item = payload[0];
+  const label = item.name ?? item.payload?.category ?? "";
+  const amount = Number(item.value ?? item.payload?.amount ?? 0);
+  const percentage = item.payload?.percentage;
+
+  return (
+    <div className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs shadow-lg dark:border-slate-700 dark:bg-slate-800">
+      <p className="font-semibold text-slate-900 dark:text-slate-100">{label}</p>
+      <p className="mt-0.5 font-bold text-indigo-600 dark:text-indigo-400">
+        {formatRupiah(amount)}
+        {typeof percentage === "number" ? ` (${percentage}%)` : ""}
+      </p>
+    </div>
+  );
+}
+
 export function CategoryChart({ breakdown, totalExpense }: CategoryChartProps) {
   const [mounted, setMounted] = useState(false);
 
@@ -23,31 +53,33 @@ export function CategoryChart({ breakdown, totalExpense }: CategoryChartProps) {
   return (
     <section
       aria-label="Visualisasi Pengeluaran per Kategori"
-      className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm"
+      className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900"
     >
       <div className="mb-4 flex items-center justify-between gap-2">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400">
             <PieChartIcon className="h-4.5 w-4.5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-slate-900">Visualisasi Kategori</h2>
-            <p className="text-xs text-slate-500">
+            <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
+              Visualisasi Kategori
+            </h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Persentase pengeluaran bulan ini per kategori
             </p>
           </div>
         </div>
-        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700">
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200">
           Total: {formatRupiah(totalExpense)}
         </span>
       </div>
 
       {totalExpense <= 0 || activeCategories.length === 0 ? (
-        <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center">
-          <p className="text-sm font-semibold text-slate-700">
+        <div className="flex min-h-[220px] flex-col items-center justify-center rounded-xl border border-dashed border-slate-200 bg-slate-50/70 p-6 text-center dark:border-slate-700 dark:bg-slate-800/40">
+          <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">
             Belum ada pengeluaran di bulan ini
           </p>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
             Tambahkan transaksi pengeluaran untuk melihat grafik persentase kategori.
           </p>
         </div>
@@ -72,22 +104,11 @@ export function CategoryChart({ breakdown, totalExpense }: CategoryChartProps) {
                       <Cell key={entry.category} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip
-                    formatter={(value: number, name: string) => [
-                      formatRupiah(Number(value)),
-                      name,
-                    ]}
-                    contentStyle={{
-                      borderRadius: "12px",
-                      border: "1px solid #e2e8f0",
-                      boxShadow: "0 10px 15px -3px rgb(0 0 0 / 0.1)",
-                      fontSize: "12px",
-                    }}
-                  />
+                  <Tooltip content={<CustomCategoryTooltip />} />
                 </PieChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full w-full animate-pulse rounded-xl bg-slate-100" />
+              <div className="h-full w-full animate-pulse rounded-xl bg-slate-100 dark:bg-slate-800" />
             )}
           </div>
 
@@ -102,18 +123,20 @@ export function CategoryChart({ breakdown, totalExpense }: CategoryChartProps) {
                         className={`h-2.5 w-2.5 rounded-full ${colorStyle.dot}`}
                         aria-hidden="true"
                       />
-                      <span className="font-semibold text-slate-800">{item.category}</span>
+                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                        {item.category}
+                      </span>
                     </div>
                     <div className="flex items-center gap-2.5">
-                      <span className="font-semibold text-slate-900">
+                      <span className="font-semibold text-slate-900 dark:text-slate-100">
                         {formatRupiah(item.amount)}
                       </span>
-                      <span className="w-12 rounded-md bg-slate-100 px-1.5 py-0.5 text-right text-xs font-bold text-slate-700">
+                      <span className="w-12 rounded-md bg-slate-100 px-1.5 py-0.5 text-right text-xs font-bold text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                         {item.percentage}%
                       </span>
                     </div>
                   </div>
-                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                  <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                     <div
                       className="h-full rounded-full transition-all duration-500"
                       style={{

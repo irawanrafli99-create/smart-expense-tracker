@@ -24,12 +24,66 @@ export async function PATCH(
       // Allow empty PATCH body to toggle status cleanly.
     }
 
-    const updated = await prisma.subscription.update({
-      where: { id },
-      data: {
-        isPaid: nextIsPaid,
-        lastPaidMonth: nextIsPaid ? getMonthKey() : null,
-      },
+    const now = new Date();
+    const currentMonthKey = getMonthKey(now);
+    const localNoonToday = new Date(
+      now.getFullYear(),
+      now.getMonth(),
+      now.getDate(),
+      12,
+      0,
+      0
+    );
+
+    const updated = await prisma.$transaction(async (tx) => {
+      if (nextIsPaid) {
+        const existingLinkedTx =
+          existing.lastPaidTransactionId &&
+          existing.lastPaidMonth === currentMonthKey
+            ? await tx.transaction.findUnique({
+                where: { id: existing.lastPaidTransactionId },
+              })
+            : null;
+
+        let linkedTransactionId = existingLinkedTx?.id ?? null;
+
+        if (!linkedTransactionId) {
+          const createdTx = await tx.transaction.create({
+            data: {
+              name: `Langganan: ${existing.name}`,
+              amount: existing.amount,
+              type: "EXPENSE",
+              category: "Tagihan",
+              date: localNoonToday,
+            },
+          });
+          linkedTransactionId = createdTx.id;
+        }
+
+        return tx.subscription.update({
+          where: { id },
+          data: {
+            isPaid: true,
+            lastPaidMonth: currentMonthKey,
+            lastPaidTransactionId: linkedTransactionId,
+          },
+        });
+      }
+
+      if (existing.lastPaidTransactionId) {
+        await tx.transaction.deleteMany({
+          where: { id: existing.lastPaidTransactionId },
+        });
+      }
+
+      return tx.subscription.update({
+        where: { id },
+        data: {
+          isPaid: false,
+          lastPaidMonth: null,
+          lastPaidTransactionId: null,
+        },
+      });
     });
 
     return NextResponse.json({ subscription: updated });

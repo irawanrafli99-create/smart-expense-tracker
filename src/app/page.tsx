@@ -1,15 +1,29 @@
 import { prisma } from "@/lib/prisma";
 import { getDashboardSummary } from "@/lib/dashboard";
-import type { Category, TransactionType } from "@/lib/format";
+import {
+  parseMonthKey,
+  PAYMENT_METHODS,
+  type Category,
+  type PaymentMethod,
+  type TransactionType,
+} from "@/lib/format";
 import type { SubscriptionItem, TransactionItem } from "@/lib/types";
 import { DashboardClient } from "@/components/DashboardClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const [initialSummary, allTransactions, subscriptions] = await Promise.all([
-    getDashboardSummary(),
+  const { monthKey, startOfMonth, startOfNextMonth } = parseMonthKey();
+
+  const [initialSummary, monthTransactions, subscriptions] = await Promise.all([
+    getDashboardSummary(monthKey),
     prisma.transaction.findMany({
+      where: {
+        date: {
+          gte: startOfMonth,
+          lt: startOfNextMonth,
+        },
+      },
       orderBy: [{ date: "desc" }, { createdAt: "desc" }],
     }),
     prisma.subscription.findMany({
@@ -17,12 +31,15 @@ export default async function HomePage() {
     }),
   ]);
 
-  const initialTransactions: TransactionItem[] = allTransactions.map((tx) => ({
+  const initialTransactions: TransactionItem[] = monthTransactions.map((tx) => ({
     id: tx.id,
     name: tx.name,
     amount: tx.amount,
     type: tx.type as TransactionType,
     category: tx.category as Category,
+    paymentMethod: PAYMENT_METHODS.includes(tx.paymentMethod as PaymentMethod)
+      ? (tx.paymentMethod as PaymentMethod)
+      : "Tunai",
     date: tx.date.toISOString(),
     createdAt: tx.createdAt.toISOString(),
   }));

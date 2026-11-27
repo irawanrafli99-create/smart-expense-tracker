@@ -4,9 +4,11 @@ import { getDashboardSummary } from "@/lib/dashboard";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
-    const payload = await getDashboardSummary();
+    const { searchParams } = new URL(request.url);
+    const monthParam = searchParams.get("month");
+    const payload = await getDashboardSummary(monthParam);
     return NextResponse.json(payload);
   } catch (error) {
     console.error("GET /api/dashboard error:", error);

@@ -1,4 +1,4 @@
-import type { Category, TransactionType } from "./format";
+import type { Category, PaymentMethod, TransactionType } from "./format";
 
 export interface TransactionItem {
   id: string;
@@ -6,6 +6,7 @@ export interface TransactionItem {
   amount: number;
   type: TransactionType;
   category: Category;
+  paymentMethod: PaymentMethod;
   date: string;
   createdAt: string;
 }
@@ -27,8 +28,14 @@ export interface CategoryBreakdownItem {
   color: string;
 }
 
+export type MonthStatus = "past" | "current" | "future";
+
 export interface DashboardSummary {
+  monthKey: string;
   monthLabel: string;
+  daysInMonth: number;
+  remainingDays: number;
+  monthStatus: MonthStatus;
   monthlyBudget: number;
   totalExpenseThisMonth: number;
   totalIncomeThisMonth: number;
