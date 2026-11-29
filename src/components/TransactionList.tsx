@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import {
   CreditCard,
   FileSpreadsheet,
@@ -95,8 +96,11 @@ export function TransactionList({
   };
 
   return (
-    <section
+    <motion.section
       aria-label="Daftar Riwayat Transaksi"
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut", delay: 0.1 }}
       className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900 print:border-slate-300 print:bg-white"
     >
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
@@ -245,61 +249,79 @@ export function TransactionList({
           </p>
         </div>
       ) : (
-        <ul className="divide-y divide-slate-100 dark:divide-slate-800">
-          {transactions.map((tx) => {
-            const catStyle = CATEGORY_COLORS[tx.category] ?? CATEGORY_COLORS.Lainnya;
-            const isIncome = tx.type === "INCOME";
-            return (
-              <li
-                key={tx.id}
-                className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">
-                      {tx.name}
-                    </span>
-                    <span
-                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${catStyle.badgeBg} ${catStyle.badgeText}`}
-                    >
-                      <span className={`h-1.5 w-1.5 rounded-full ${catStyle.dot}`} />
-                      {tx.category}
-                    </span>
-                    <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
-                      <CreditCard className="h-3 w-3 text-slate-400 dark:text-slate-500" />
-                      {tx.paymentMethod}
-                    </span>
+        <AnimatePresence mode="popLayout">
+          <motion.ul
+            key="tx-list"
+            className="divide-y divide-slate-100 dark:divide-slate-800"
+          >
+            {transactions.map((tx, index) => {
+              const catStyle = CATEGORY_COLORS[tx.category] ?? CATEGORY_COLORS.Lainnya;
+              const isIncome = tx.type === "INCOME";
+              return (
+                <motion.li
+                  key={tx.id}
+                  layout
+                  initial={{ opacity: 0, x: -16 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: 24, scale: 0.95 }}
+                  transition={{
+                    duration: 0.28,
+                    ease: "easeOut",
+                    delay: index * 0.04,
+                    layout: { type: "spring", stiffness: 350, damping: 30 },
+                  }}
+                  className="flex items-center justify-between gap-3 py-3 first:pt-1 last:pb-1"
+                >
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="truncate text-sm font-semibold text-slate-900 dark:text-slate-100 print:text-slate-900">
+                        {tx.name}
+                      </span>
+                      <span
+                        className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-semibold ${catStyle.badgeBg} ${catStyle.badgeText}`}
+                      >
+                        <span className={`h-1.5 w-1.5 rounded-full ${catStyle.dot}`} />
+                        {tx.category}
+                      </span>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-slate-200 bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                        <CreditCard className="h-3 w-3 text-slate-400 dark:text-slate-500" />
+                        {tx.paymentMethod}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 print:text-slate-600">
+                      {formatDateId(tx.date)} • {isIncome ? "Pemasukan" : "Pengeluaran"}
+                    </p>
                   </div>
-                  <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400 print:text-slate-600">
-                    {formatDateId(tx.date)} • {isIncome ? "Pemasukan" : "Pengeluaran"}
-                  </p>
-                </div>
 
-                <div className="flex items-center gap-2.5">
-                  <span
-                    className={`whitespace-nowrap text-sm font-bold ${
-                      isIncome
-                        ? "text-emerald-600 dark:text-emerald-400"
-                        : "text-rose-600 dark:text-rose-400"
-                    }`}
-                  >
-                    {isIncome ? "+" : "-"} {formatRupiah(tx.amount)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(tx.id)}
-                    disabled={deletingId === tx.id}
-                    aria-label={`Hapus transaksi ${tx.name}`}
-                    className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 dark:text-slate-500 dark:hover:bg-rose-950/60 dark:hover:text-rose-400 print:hidden"
-                  >
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`whitespace-nowrap text-sm font-bold ${
+                        isIncome
+                          ? "text-emerald-600 dark:text-emerald-400"
+                          : "text-rose-600 dark:text-rose-400"
+                      }`}
+                    >
+                      {isIncome ? "+" : "-"} {formatRupiah(tx.amount)}
+                    </span>
+                    <motion.button
+                      type="button"
+                      onClick={() => handleDelete(tx.id)}
+                      disabled={deletingId === tx.id}
+                      aria-label={`Hapus transaksi ${tx.name}`}
+                      whileHover={{ scale: 1.15 }}
+                      whileTap={{ scale: 0.9 }}
+                      transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                      className="rounded-lg p-1.5 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600 disabled:opacity-50 dark:text-slate-500 dark:hover:bg-rose-950/60 dark:hover:text-rose-400 print:hidden"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </motion.button>
+                  </div>
+                </motion.li>
+              );
+            })}
+          </motion.ul>
+        </AnimatePresence>
       )}
-    </section>
+    </motion.section>
   );
 }

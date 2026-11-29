@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
+import { motion } from "motion/react";
 import { Navbar } from "./Navbar";
 import { SummaryCards } from "./SummaryCards";
 import { SmartInsightBanner } from "./SmartInsightBanner";
@@ -236,21 +237,39 @@ export function DashboardClient({
       />
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-6 sm:px-6 lg:px-8 print:max-w-none print:space-y-4 print:px-0 print:py-4">
-        <SummaryCards
-          summary={summary}
-          onOpenBudgetModal={() => setIsBudgetModalOpen(true)}
-        />
+        <motion.div
+          initial={{ opacity: 0, y: -12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut" }}
+        >
+          <SummaryCards
+            summary={summary}
+            onOpenBudgetModal={() => setIsBudgetModalOpen(true)}
+          />
+        </motion.div>
 
-        <SmartInsightBanner summary={summary} />
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.35, ease: "easeOut", delay: 0.08 }}
+        >
+          <SmartInsightBanner summary={summary} />
+        </motion.div>
 
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 print:block print:space-y-4">
           <div className="space-y-6 lg:col-span-7 print:space-y-4">
-            <CategoryChart
-              breakdown={summary.categoryBreakdown}
-              totalExpense={summary.totalExpenseThisMonth}
-              selectedCategory={selectedCategory}
-              onSelectCategory={handleSelectCategory}
-            />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: "easeOut", delay: 0.14 }}
+            >
+              <CategoryChart
+                breakdown={summary.categoryBreakdown}
+                totalExpense={summary.totalExpenseThisMonth}
+                selectedCategory={selectedCategory}
+                onSelectCategory={handleSelectCategory}
+              />
+            </motion.div>
             <TransactionList
               transactions={transactions}
               activeMonth={activeMonth}
@@ -267,13 +286,25 @@ export function DashboardClient({
 
           <div className="space-y-6 lg:col-span-5">
             <TransactionForm onCreate={handleCreateTransaction} />
-            <SubscriptionTracker
-              subscriptions={subscriptions}
-              onCreate={handleCreateSubscription}
-              onTogglePaid={handleToggleSubscription}
-              onDelete={handleDeleteSubscription}
-            />
-            <SavingsSimulator />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: "easeOut", delay: 0.22 }}
+            >
+              <SubscriptionTracker
+                subscriptions={subscriptions}
+                onCreate={handleCreateSubscription}
+                onTogglePaid={handleToggleSubscription}
+                onDelete={handleDeleteSubscription}
+              />
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: "easeOut", delay: 0.3 }}
+            >
+              <SavingsSimulator />
+            </motion.div>
           </div>
         </div>
       </main>

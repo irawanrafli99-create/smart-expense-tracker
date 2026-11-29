@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion, AnimatePresence } from "motion/react";
 import { PlusCircle } from "lucide-react";
 import {
   CATEGORIES,
@@ -85,8 +86,11 @@ export function TransactionForm({ onCreate }: TransactionFormProps) {
   };
 
   return (
-    <section
+    <motion.section
       aria-label="Form Tambah Transaksi"
+      initial={{ opacity: 0, y: 24 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
       className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900 print:hidden"
     >
       <div className="mb-4 flex items-center gap-2.5">
@@ -258,20 +262,32 @@ export function TransactionForm({ onCreate }: TransactionFormProps) {
         </div>
 
         {error && (
-          <p className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
-            {error}
-          </p>
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={error}
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.2 }}
+              className="rounded-xl bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700 dark:bg-rose-950/60 dark:text-rose-300"
+            >
+              {error}
+            </motion.p>
+          </AnimatePresence>
         )}
 
-        <button
+        <motion.button
           type="submit"
           disabled={submitting}
+          whileHover={{ scale: submitting ? 1 : 1.02 }}
+          whileTap={{ scale: submitting ? 1 : 0.97 }}
+          transition={{ type: "spring", stiffness: 400, damping: 20 }}
           className="accent-btn-primary flex w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-60 dark:focus:ring-offset-slate-900"
         >
           <PlusCircle className="h-4 w-4" />
           {submitting ? "Menyimpan..." : "Simpan Transaksi"}
-        </button>
+        </motion.button>
       </form>
-    </section>
+    </motion.section>
   );
 }
